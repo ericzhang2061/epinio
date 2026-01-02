@@ -38,7 +38,7 @@ require (
 	github.com/maxbrunsfeld/counterfeiter/v6 v6.12.1
 	github.com/mholt/archives v0.1.3
 	github.com/minio/minio-go/v7 v7.0.95
-	github.com/mittwald/go-helm-client v0.12.18
+	github.com/mittwald/go-helm-client v0.12.19
 	github.com/novln/docker-parser v1.0.0
 	github.com/olekukonko/tablewriter v0.0.5
 	github.com/onsi/ginkgo/v2 v2.25.1
