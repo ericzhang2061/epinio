@@ -763,7 +763,7 @@ jobs:
         uses: actions/checkout@v2
 
       - name: Download artifacts
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v7
 
       - name: Upload unittests coverage to Codecov
         uses: codecov/codecov-action@v3
