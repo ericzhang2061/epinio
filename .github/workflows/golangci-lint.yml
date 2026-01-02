@@ -1,0 +1,55 @@
+# Copyright © 2021 - 2023 SUSE LLC
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#     http://www.apache.org/licenses/LICENSE-2.0
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: golangci-lint
+
+env:
+  SETUP_GO_VERSION: '1.23.0'
+  GOLANGCI_LINT_VERSION: v2.3.0
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths-ignore:
+    - 'docs/**'
+    - 'README.md'
+
+jobs:
+  golangci:
+    name: golangci-lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          cache: false
+          go-version: ${{ env.SETUP_GO_VERSION }}
+
+      - name: Run go mod tidy
+        run: go mod tidy
+
+      - name: Run goimports to format code
+        run: |
+          go install golang.org/x/tools/cmd/goimports@latest
+          goimports -w .
+      
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v8
+        timeout-minutes: 10
+        with:
+          version: ${{ env.GOLANGCI_LINT_VERSION }}
+          args: --timeout=10m
+          skip-cache: true
